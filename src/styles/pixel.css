@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root { color-scheme: dark; }
+  * { border-radius: 0 !important; }
+  body {
+    @apply min-h-screen bg-night font-mono text-white;
+    background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px);
+    background-size: 22px 22px;
+    line-height: 1.65;
+  }
+  h1, h2, h3 { @apply font-pixel; line-height: 1.5; }
+  button:focus-visible, select:focus-visible, input:focus-visible {
+    outline: 3px solid #38bdf8;
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .pixel-card { @apply border-2 border-white bg-panel p-4 shadow-pixel; }
+  .pixel-card-gold { @apply border-[3px] border-gold bg-panel p-4 shadow-pixel; }
+  .pixel-btn {
+    @apply inline-flex items-center justify-center gap-2 border-2 border-white
+      bg-panel px-4 py-3 font-pixel text-[10px] text-white shadow-pixel;
+  }
+  .pixel-btn:hover:not(:disabled) { @apply -translate-x-px -translate-y-px bg-[#221f45]; }
+  .pixel-btn:active:not(:disabled) { @apply translate-x-1 translate-y-1 shadow-none; }
+  .pixel-btn:disabled { @apply cursor-not-allowed opacity-50; }
+  .pixel-btn-gold { @apply border-gold-light bg-gold-dark; }
+  .pixel-btn-gold:hover:not(:disabled) { @apply bg-gold text-night; }
+  .is-correct { @apply border-mint text-mint; }
+  .is-wrong { @apply border-danger text-danger; }
+  .pixel-progress { @apply h-4 border-2 border-white bg-night; }
+  .pixel-progress > span { @apply block h-full bg-mint; }
+  /* Partituras: fundo claro para contraste da notação */
+  .score-sheet { @apply overflow-x-auto border-2 border-white bg-[#f8f5e9] p-2 text-night; }
+}
+
+@layer utilities {
+  .pixelated { image-rendering: pixelated; shape-rendering: crispEdges; }
+  .logo-gradient {
+    background: linear-gradient(#fff 0 30%, #facc15 30% 65%, #8f6e00 65%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(4px 4px 0 #000);
+  }
+  .sprite-bob { animation: bob 1s steps(2, end) infinite; }
+}
+
+@keyframes bob { 50% { transform: translateY(-6px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .sprite-bob { animation: none; }
+}
+
+/* Abertura */
+.falling-note { position: absolute; top: -2rem; font-size: 1.5rem; color: #38bdf8; opacity: .35; animation: fall linear infinite; }
+.title-drop { animation: drop .9s steps(8, end) both; }
+.walk-in { animation: walk 1.6s steps(12, end) both; }
+.pop-in { animation: pop .4s steps(4, end) both; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+@keyframes drop { from { transform: translateY(-40vh); opacity: 0; } }
+@keyframes walk { from { transform: translateX(-40vw); } }
+@keyframes pop { from { transform: scale(0); } }
+@media (prefers-reduced-motion: reduce) {
+  .falling-note { display: none; }
+  .title-drop, .walk-in, .pop-in { animation: none; }
+}
